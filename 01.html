@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATM Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      text-align: center;
+      padding: 50px;
+    }
+    .atm {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="atm">
+    <h2>ATM Simulator</h2>
+    <p>Balance: ₹<span id="balance">1000</span></p>
+
+    <input type="number" id="amount" placeholder="Enter amount" />
+    <br>
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let balance = 1000;
+
+    function deposit() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (amount > 0) {
+        balance += amount;
+        updateDisplay("Deposited ₹" + amount);
+      } else {
+        updateDisplay("Enter a valid amount");
+      }
+    }
+
+    function withdraw() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (amount > 0 && amount <= balance) {
+        balance -= amount;
+        updateDisplay("Withdrew ₹" + amount);
+      } else {
+        updateDisplay("Insufficient balance or invalid amount");
+      }
+    }
+
+    function updateDisplay(msg) {
+      document.getElementById("balance").textContent = balance;
+      document.getElementById("message").textContent = msg;
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>
